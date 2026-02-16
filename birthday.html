@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Denver's Birthday 👑</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Georgia', serif;
+    text-align:center;
+    overflow:hidden;
+    background: linear-gradient(270deg,#ffb6f9,#ffd700,#ff69b4);
+    background-size:600% 600%;
+    animation: royalBG 12s ease infinite;
+    color:white;
+}
+
+@keyframes royalBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1 {
+    margin-top:60px;
+    font-size:48px;
+    text-shadow:0 0 20px gold;
+}
+
+h2 {
+    font-weight:normal;
+}
+
+button {
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:20px;
+    background:gold;
+    color:#d63384;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover { transform:scale(1.1); }
+
+.float {
+    position:absolute;
+    bottom:-100px;
+    font-size:35px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    to { transform:translateY(-120vh); }
+}
+
+#countdown {
+    font-size:22px;
+    margin-top:10px;
+}
+
+#slideshow img {
+    width:220px;
+    height:220px;
+    border-radius:20px;
+    border:4px solid gold;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>👑 Happy Birthday Princess Denver! 🎂✨</h1>
+<h2>You rule this kingdom today and forever! 💖🏰</h2>
+
+<div id="countdown"></div>
+
+<button onclick="showMessage()">💌 Royal Message</button>
+<button onclick="toggleMusic()">🎵 Play Royal Music</button>
+<button onclick="confetti()">🎊 Celebrate!</button>
+
+<!-- Slideshow -->
+<div id="slideshow">
+    <img id="slide" src="https://via.placeholder.com/220x220.png?text=Princess+Denver">
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">
+</audio>
+
+<script>
+
+/* Royal Message */
+function showMessage(){
+    alert("👑 Dear Princess Denver 👑\nYou are kind, brave, smart, and magical!\nMay your birthday sparkle like your crown ✨💖");
+}
+
+/* Music */
+let playing=false;
+function toggleMusic(){
+    const music=document.getElementById("music");
+    if(playing){ music.pause(); }
+    else{ music.play(); }
+    playing=!playing;
+}
+
+/* Floating Hearts & Crowns */
+function createFloat(){
+    const item=document.createElement("div");
+    item.className="float";
+    const emojis=["👑","💖","✨","🏰","🎀"];
+    item.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    item.style.left=Math.random()*window.innerWidth+"px";
+    item.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),10000);
+}
+setInterval(createFloat,800);
+
+/* Confetti */
+function confetti(){
+    for(let i=0;i<40;i++){
+        const c=document.createElement("div");
+        c.innerText="🎊";
+        c.style.position="absolute";
+        c.style.left=Math.random()*window.innerWidth+"px";
+        c.style.top="-20px";
+        c.style.fontSize="20px";
+        c.style.animation="fall 3s linear forwards";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+const style=document.createElement("style");
+style.innerHTML="@keyframes fall{to{transform:translateY(110vh);}}";
+document.head.appendChild(style);
+
+/* Countdown (set her birthday date below) */
+const birthday = new Date("March 25, 2026 00:00:00").getTime();
+setInterval(function(){
+    const now = new Date().getTime();
+    const distance = birthday - now;
+    if(distance > 0){
+        const days = Math.floor(distance/(1000*60*60*24));
+        document.getElementById("countdown").innerHTML =
+        "⏳ Royal Countdown: "+days+" days until the big day!";
+    } else {
+        document.getElementById("countdown").innerHTML =
+        "🎉 The Princess's Birthday Is Here! 👑";
+    }
+},1000);
+
+/* Slideshow */
+const images=[
+"https://via.placeholder.com/220x220.png?text=Princess+1",
+"https://via.placeholder.com/220x220.png?text=Princess+2",
+"https://via.placeholder.com/220x220.png?text=Princess+3"
+];
+let index=0;
+setInterval(function(){
+    index=(index+1)%images.length;
+    document.getElementById("slide").src=images[index];
+},3000);
+
+/* Sparkle Cursor */
+document.addEventListener("mousemove",function(e){
+    const sparkle=document.createElement("div");
+    sparkle.innerText="✨";
+    sparkle.style.position="fixed";
+    sparkle.style.left=e.pageX+"px";
+    sparkle.style.top=e.pageY+"px";
+    sparkle.style.pointerEvents="none";
+    document.body.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),500);
+});
+
+</script>
+
+</body>
+</html>
